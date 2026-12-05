@@ -40,3 +40,27 @@ document.getElementById("contactForm").addEventListener("submit", event => {
 
   window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
 });
+
+// Apparitions progressives au défilement
+const revealElements = document.querySelectorAll(
+  ".section-heading, .service-card, .work-card, .price-card, .contact-copy, .contact-form"
+);
+
+revealElements.forEach(element => {
+  element.classList.add("reveal");
+});
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+revealElements.forEach(element => {
+  revealObserver.observe(element);
+});
