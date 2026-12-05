@@ -166,4 +166,62 @@ footer p, footer > a:last-child { font-size: 11px; color: var(--muted); }
   object-fit: contain;
   object-position: left center;
 }
-  
+ 
+/* =================================
+   VAREX STUDIO - ANIMATIONS V2
+================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-card,
+.work-card,
+.price-card {
+  transition: transform .3s ease, border-color .3s ease,
+              box-shadow .3s ease;
+}
+
+.service-card:hover,
+.work-card:hover,
+.price-card:hover {
+  transform: translateY(-7px);
+  border-color: #3478ff;
+  box-shadow: 0 15px 40px rgba(35, 105, 255, .13);
+}
+
+.primary-button,
+.nav-button {
+  box-shadow: 0 0 0 rgba(52, 120, 255, 0);
+  transition: .3s ease;
+}
+
+.primary-button:hover,
+.nav-button:hover {
+  box-shadow: 0 0 25px rgba(52, 120, 255, .4);
+}
+
+.visual-card {
+  animation: floating 5s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-13px) rotate(-3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+ 
